@@ -39,15 +39,17 @@ def remove_solid_background(
     feather_width: int = 18,
 ) -> Image.Image:
     """
-    针对 SD/ComfyUI 生成的浅色/纯白背景图标，执行自动去背抠图与边缘羽化：
-    - 四角采样自动估计背景色
-    - 色差小于阈值透明化，过渡带线性羽化消除锯齿白边
+    针对 SD/ComfyUI 生成的浅色/纯白背景图标，执行【边界连通域泛洪去背 + 边缘羽化】：
+    - 四角采样自动估计背景色；
+    - 仅剔除与图像四条外边界连通的背景像素，彻底避免误抠武器金属/火焰内部的高光白点；
+    - 过渡带线性羽化消除锯齿白边。
     """
+    from collections import deque
+
     rgba = img.convert("RGBA")
     arr = np.asarray(rgba, dtype=np.float32).copy()
     h, w, _ = arr.shape
 
-    # 采样四角 4x4 像素中位数作为背景参考色
     corners = np.concatenate(
         [
             arr[:4, :4, :3].reshape(-1, 3),
@@ -60,11 +62,41 @@ def remove_solid_background(
     bg_rgb = np.median(corners, axis=0)
     dist = np.linalg.norm(arr[:, :, :3] - bg_rgb[None, None, :], axis=2)
 
-    # 将 bg_threshold(0..255 亮度阈值) 映射为色差容差
     tol = max(12.0, float(255 - bg_threshold) * 2.2)
-    alpha = np.clip((dist - tol) / max(float(feather_width), 1.0), 0.0, 1.0) * 255.0
+    bg_candidate = dist <= (tol + float(feather_width))
+
+    # BFS 泛洪标记与四条外边界连通的背景区域，保护物体内部高光
+    visited = np.zeros((h, w), dtype=bool)
+    q = deque()
+    for x in range(w):
+        if bg_candidate[0, x]:
+            visited[0, x] = True
+            q.append((0, x))
+        if bg_candidate[h - 1, x] and not visited[h - 1, x]:
+            visited[h - 1, x] = True
+            q.append((h - 1, x))
+    for y in range(h):
+        if bg_candidate[y, 0] and not visited[y, 0]:
+            visited[y, 0] = True
+            q.append((y, 0))
+        if bg_candidate[y, w - 1] and not visited[y, w - 1]:
+            visited[y, w - 1] = True
+            q.append((y, w - 1))
+
+    while q:
+        cy, cx = q.popleft()
+        for ny, nx in ((cy - 1, cx), (cy + 1, cx), (cy, cx - 1), (cy, cx + 1)):
+            if 0 <= ny < h and 0 <= nx < w and not visited[ny, nx] and bg_candidate[ny, nx]:
+                visited[ny, nx] = True
+                q.append((ny, nx))
+
+    alpha = np.where(
+        visited,
+        np.clip((dist - tol) / max(float(feather_width), 1.0), 0.0, 1.0) * 255.0,
+        255.0,
+    )
     arr[:, :, 3] = np.minimum(arr[:, :, 3], alpha)
-    return Image.fromarray(arr.astype(np.uint8), mode="RGBA")
+    return Image.fromarray(arr.astype(np.uint8))
 
 
 def equalize_luminance_cdf(img: Image.Image, blend: float = 0.25) -> Image.Image:
