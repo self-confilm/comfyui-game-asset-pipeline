@@ -1,0 +1,5 @@
+numpy>=1.26.0
+pillow>=10.0.0
+requests>=2.31.0
+# 可选：若需启用 OpenCV CLAHE 增强，可取消下一行注释
+# opencv-python-headless>=4.9.0

@@ -1,0 +1,7 @@
+# Python 缓存与运行输出
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+output/

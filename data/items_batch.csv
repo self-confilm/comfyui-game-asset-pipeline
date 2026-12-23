@@ -1,0 +1,11 @@
+asset_id,asset_name,category,prompt,negative_prompt,target_size,seed
+ICON_001,烈焰火球,skill_icon,"game skill icon, blazing fireball spell, crisp cel-shaded RPG UI style, centered object, solid white background","blurry, text, watermark, frame, border",256,1001
+ICON_002,寒冰护盾,skill_icon,"game skill icon, glowing frost crystal shield, crisp cel-shaded RPG UI style, centered object, solid white background","blurry, text, watermark, frame, border",256,1002
+ICON_003,雷霆风暴,skill_icon,"game skill icon, golden lightning vortex magic, crisp cel-shaded RPG UI style, centered object, solid white background","blurry, text, watermark, frame, border",256,1003
+ICON_004,圣光治愈,skill_icon,"game skill icon, radiant emerald healing aura, crisp cel-shaded RPG UI style, centered object, solid white background","blurry, text, watermark, frame, border",256,1004
+ICON_005,暗影匕首,equip_icon,"game item icon, obsidian assassin dagger with purple glow, RPG UI icon, centered object, solid white background","blurry, text, watermark, frame, border",256,1005
+ICON_006,破晓圣剑,equip_icon,"game item icon, legendary golden greatsword, ornate hilt, RPG UI icon, centered object, solid white background","blurry, text, watermark, frame, border",512,1006
+ICON_007,龙鳞胸甲,equip_icon,"game item icon, crimson dragonscale armor chestplate, RPG UI icon, centered object, solid white background","blurry, text, watermark, frame, border",512,1007
+ICON_008,生命药水,consumable,"game item icon, ruby red glass health potion bottle, glossy RPG UI icon, centered object, solid white background","blurry, text, watermark, frame, border",256,1008
+ICON_009,魔力水晶,consumable,"game item icon, sapphire blue mana crystal gem, glowing RPG UI icon, centered object, solid white background","blurry, text, watermark, frame, border",256,1009
+ICON_010,幸运宝箱,prop_icon,"game item icon, ornate wooden treasure chest with gold trim, RPG UI icon, centered object, solid white background","blurry, text, watermark, frame, border",512,1010
