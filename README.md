@@ -22,6 +22,13 @@ flowchart LR
 - **游戏引擎端到端闭环（Unity Editor 插件）**：
   - 批量导出规范命名 PNG 与 `asset_manifest.json`；配套 Unity C# 编辑器插件 [GameAssetAutoImporter.cs](unity_plugin/Editor/GameAssetAutoImporter.cs)，自动监听导入目录设置 `Sprite / Alpha / 禁用 Mipmap / 压缩规格` 并支持菜单一键校验同步。
 
+## 效果预览（原图 → 自动去背 / 亮度均衡 / 去噪锐化 / 包围盒居中）
+| 道具 ID & 类别 | 处理前后对比（左：原始生图 / 右：透明棋盘格底成图） | 最终透明 PNG |
+| :--- | :---: | :---: |
+| `ICON_001` 烈焰火球（skill_icon） | ![ICON_001 对比](docs/samples/ICON_001_compare.png) | ![ICON_001 成图](docs/samples/ICON_001_processed.png) |
+| `ICON_005` 暗影匕首（equip_icon） | ![ICON_005 对比](docs/samples/ICON_005_compare.png) | ![ICON_005 成图](docs/samples/ICON_005_processed.png) |
+| `ICON_006` 破晓圣剑（equip_icon） | ![ICON_006 对比](docs/samples/ICON_006_compare.png) | ![ICON_006 成图](docs/samples/ICON_006_processed.png) |
+
 ## 快速运行
 ```powershell
 # 1. 离线一键跑通 10 个游戏图标批量生成、后处理与清单导出（无需显卡）
